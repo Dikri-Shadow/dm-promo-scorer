@@ -1,0 +1,14 @@
+[
+  {
+    "label": "CONTOH baik",
+    "teks": "Permisi Kak [Nama Usaha], saya [Nama] menawarkan katalog toko dengan tombol order. Kalau tidak berminat, abaikan saja, tidak apa-apa."
+  },
+  {
+    "label": "CONTOH spam",
+    "teks": "Buruan promo hanya hari ini, dijamin orderan naik 100% pasti laku, klik sekarang jangan sampai kehabisan, terbatas untuk semua usaha yang mau cepat kaya tanpa gagal sama sekali minggu ini saja"
+  },
+  {
+    "label": "CONTOH banyak tautan",
+    "teks": "Lihat contoh katalog toko di https://contoh.invalid/a dan https://contoh.invalid/b serta https://contoh.invalid/c kalau tidak berminat abaikan saja"
+  }
+]
