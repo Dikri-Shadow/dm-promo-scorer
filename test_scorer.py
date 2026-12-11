@@ -1,5 +1,5 @@
 import unittest
-from scorer import score_message, contoh_perbaikan
+from scorer import score_message, contoh_perbaikan, find_hits, PUSHY, PROMISE
 BAIK="Permisi Kak [Nama Usaha], saya [Nama] menawarkan katalog toko. Kalau tidak berminat, abaikan saja, tidak apa-apa."
 SPAM="Buruan promo hanya hari ini, dijamin orderan naik 100% pasti laku, klik sekarang jangan sampai kehabisan, terbatas untuk semua usaha yang mau cepat kaya tanpa gagal sama sekali minggu ini saja"
 class T(unittest.TestCase):
@@ -22,4 +22,12 @@ class T(unittest.TestCase):
     def test_perbaikan_aman(self): self.assertLess(score_message(contoh_perbaikan())["skor"],30)
     def test_total_rincian(self):
         r=score_message(SPAM); self.assertEqual(r["skor"],sum(i["skor"] for i in r["rincian"]))
+    def test_frasa_tumpang_tindih_tidak_dobel(self):
+        # satu ungkapan yang memuat frasa pendek dihitung satu hit saja
+        self.assertEqual(find_hits("jangan sampai kehabisan", PUSHY), ["jangan sampai kehabisan"])
+        self.assertEqual(find_hits("dijamin naik", PROMISE), ["dijamin naik"])
+        self.assertEqual(score_message("jangan sampai kehabisan")["rincian"][1]["skor"],5)
+        self.assertEqual(score_message("dijamin naik")["rincian"][2]["skor"],7)
+    def test_frasa_beda_tetap_dihitung(self):
+        self.assertEqual(score_message("buruan segera")["rincian"][1]["skor"],10)
 if __name__=="__main__": unittest.main()

@@ -83,7 +83,11 @@ def count_links(text):
 
 def find_hits(text, phrases):
     low = text.lower()
-    return [p for p in phrases if p in low]
+    hits = [p for p in phrases if p in low]
+    # Frasa panjang yang memuat frasa pendek dihitung sekali saja,
+    # mis. "jangan sampai kehabisan" tidak dobel dengan "kehabisan",
+    # dan "dijamin naik" tidak dobel dengan "dijamin".
+    return [p for p in hits if not any(p != q and p in q for q in hits)]
 
 
 def score_length(words):

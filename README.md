@@ -15,6 +15,8 @@ python3 -m unittest test_scorer.py -v
 
 Contoh di `examples.json` fiktif berlabel CONTOH, contoh perbaikan memakai placeholder seperti `[Nama Usaha]` dan `[harga]`.
 
+Frasa yang tumpang tindih dihitung sekali: "jangan sampai kehabisan" satu hit kata maksa, bukan dobel dengan "kehabisan"; begitu juga "dijamin naik" tidak dobel dengan "dijamin".
+
 ## Batas
 
 Skor ini heuristik kata dan panjang pesan, bukan jaminan pesan diterima atau tidak dianggap spam oleh platform. Tetap kirim personal, satu-satu, dan berhenti kalau ditolak.
